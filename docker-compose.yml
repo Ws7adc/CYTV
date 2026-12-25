@@ -1,9 +1,9 @@
 services:
-  cytvz:
+  cytv:
     build: .
     # 本地构建镜像，不拉取上游镜像
-    image: cytvz:latest
-    container_name: cytvz
+    image: cytv:latest
+    container_name: cytv
     restart: unless-stopped
     ports:
       - "8080:8080"

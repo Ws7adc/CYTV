@@ -16,7 +16,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('[CYTVZ] 页面渲染异常:', error);
+    console.error('[CYTV] 页面渲染异常:', error);
   }, [error]);
 
   return (

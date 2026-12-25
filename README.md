@@ -1,4 +1,4 @@
-# CYTVZ
+# CYTV
 
 基于开源项目 [LibreTV](https://github.com/LibreSpark/LibreTV)（AGPL-3.0）定制的在线视频聚合搜索与观看平台。技术栈：Next.js 15（App Router）+ TypeScript + Tailwind CSS，播放内核 ArtPlayer + hls.js，支持亮暗双主题与 PWA。
 

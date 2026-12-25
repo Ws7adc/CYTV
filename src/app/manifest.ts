@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'CYTVZ - 免费在线视频搜索与观看平台',
-    short_name: 'CYTVZ',
+    name: 'CYTV - 免费在线视频搜索与观看平台',
+    short_name: 'CYTV',
     description: '免费在线视频搜索与观看平台（不内置片源）',
     start_url: '/',
     display: 'standalone',
