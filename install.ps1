@@ -18,6 +18,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 $RepoZip = "https://codeload.github.com/Ws7adc/CYTV/zip/refs/heads/main"
 $RepoUrl = "https://github.com/Ws7adc/CYTV"
 $NodeVer = "v22.14.0"
@@ -175,7 +176,7 @@ if (-not $NoLaunch) {
     Start-Process -FilePath (Join-Path $InstallDir "start-cytv.bat") -WorkingDirectory $InstallDir
 }
 
-Write-Host @'
+$summary = @'
 
 ========== CYTV READY ==========
 URL      : http://127.0.0.1:<PORT>
@@ -186,4 +187,6 @@ Project  : <REPO>
 
 First use: open Settings -> Source Manager -> Add API, and add your own
 legal Apple CMS source (https://example.com/api.php/provide/vod).
-'@ -Replace '<PORT>', "$Port" -Replace '<PASSWORD>', $Password -Replace '<INSTALLDIR>', $InstallDir -Replace '<REPO>', $RepoUrl -ForegroundColor Green
+'@
+$summary = $summary.Replace('<PORT>', "$Port").Replace('<PASSWORD>', $Password).Replace('<INSTALLDIR>', $InstallDir).Replace('<REPO>', $RepoUrl)
+Write-Host $summary -ForegroundColor Green

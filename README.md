@@ -21,7 +21,7 @@
 irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex
 ```
 
-> 想改密码或端口：`irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex -Password 你的密码 -Port 8080`
+> 想改密码或端口：装完后编辑安装目录下的 `start-cytv.bat`，把 `set "PASSWORD=123456"` 和 `set "PORT=8080"` 改掉，再双击桌面图标。
 >
 > 如果提示脚本被禁止执行，先用这条：`Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex`
 >
