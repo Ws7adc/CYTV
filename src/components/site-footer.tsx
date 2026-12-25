@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/components/auth';
 
 /** 推送到自己的 GitHub 仓库后，把这里改成你的仓库地址 */
-const REPO_URL = 'https://github.com/';
+const REPO_URL = 'https://github.com/Ws7adc/CYTV';
 
 /** 自有仓库暂不检测上游 tag，留空即关闭更新提示 */
 const UPSTREAM_TAGS_API = '';

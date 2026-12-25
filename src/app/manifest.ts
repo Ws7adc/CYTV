@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: '免费在线视频搜索与观看平台（不内置片源）',
     start_url: '/',
     display: 'standalone',
-    background_color: '#111111',
-    theme_color: '#0b101a',
+    background_color: '#e1f3ff',
+    theme_color: '#e1f3ff',
     icons: [
       {
         src: '/icons/icon-192.png',

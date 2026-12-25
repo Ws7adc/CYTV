@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss';
 
 /**
  * 语义化颜色 token：全部通过 CSS 变量驱动，支持亮暗主题切换。
- * 深色主题默认启用，沿用旧版 LibreTV（backup-2025）赛博配色并整体调深一档（#0b101a 页面 / #141c29 面板 / #0d141f 卡片 / #00ccff 霓虹蓝主色）。
+ * 浅色主题默认启用，CYTV 蓝白配色（#e1f3ff 冰蓝页面 / #ffffff 面板卡片 / #1e60af 品牌蓝），深色变体为深海蓝 + 冰蓝。
  */
 const config: Config = {
   darkMode: 'class',

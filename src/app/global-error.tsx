@@ -22,8 +22,8 @@ export default function GlobalError({
           alignItems: 'center',
           justifyContent: 'center',
           gap: 12,
-          background: '#0b101a',
-          color: '#c9d1d9',
+          background: '#e1f3ff',
+          color: '#113454',
           fontFamily: 'system-ui, sans-serif',
           textAlign: 'center',
           padding: 16,
@@ -35,9 +35,9 @@ export default function GlobalError({
           style={{
             padding: '6px 16px',
             borderRadius: 6,
-            border: '1px solid #2a3441',
-            background: '#151b26',
-            color: '#c9d1d9',
+            border: '1px solid #c5dff5',
+            background: '#1e60af',
+            color: '#ffffff',
             cursor: 'pointer',
           }}
         >
@@ -45,7 +45,7 @@ export default function GlobalError({
         </button>
         {/* digest 用于线上日志定位，不含敏感信息，展示无妨 */}
         {error.digest && (
-          <p style={{ margin: 0, fontSize: 11, color: '#7a8ca6' }}>错误编号：{error.digest}</p>
+          <p style={{ margin: 0, fontSize: 11, color: '#4c7090' }}>错误编号：{error.digest}</p>
         )}
       </body>
     </html>

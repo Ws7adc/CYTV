@@ -17,3 +17,5 @@ sources.json
 start-cytv.bat
 server-run.bat
 .next-deploy/
+.next-blue/
+.next-v2/
