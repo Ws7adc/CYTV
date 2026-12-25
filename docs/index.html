@@ -54,6 +54,8 @@
     padding: 14px 14px 14px 18px; color: #e1f3ff; font-family: Consolas, "SFMono-Regular", monospace; font-size: 14px;
   }
   .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .cmd-prompt { align-items: flex-start; }
+  .cmd-prompt pre { flex: 1; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13px; line-height: 1.75; }
   .copy-btn {
     flex-shrink: 0; border: 0; border-radius: 9px; padding: 9px 18px; cursor: pointer;
     background: linear-gradient(90deg, #2a7fd4, #4cb3ee); color: #fff; font-weight: 700; font-size: 14px;
@@ -102,7 +104,21 @@
 
   <section class="card install">
     <div class="install-head">
-      <h2>Windows 一键部署</h2>
+      <h2>用 WorkBuddy 一句话部署（最省事）</h2>
+      <small>复制下面这段，直接发给 WorkBuddy</small>
+    </div>
+    <div class="cmd cmd-prompt">
+      <pre id="wbPrompt">请帮我把 GitHub 上的 CYTV（https://github.com/Ws7adc/CYTV）部署到我这台电脑，并生成桌面快捷方式。
+用 PowerShell 运行：irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex
+若提示脚本被禁止执行，先运行 Set-ExecutionPolicy -Scope Process Bypass -Force；若 raw 链接连不上，就从仓库页面下载 install.ps1 或源码 zip 本地运行。
+装完后验证 http://127.0.0.1:8080 可用（密码 123456），告诉我如何启动。CYTV 是空壳版，不要自行添加第三方片源。</pre>
+      <button class="copy-btn" id="copyWbBtn" type="button">复制给 WorkBuddy</button>
+    </div>
+  </section>
+
+  <section class="card install" style="margin-top:18px;">
+    <div class="install-head">
+      <h2>Windows 一键部署（不用 WorkBuddy）</h2>
       <small>自动装 Node、构建、建桌面图标并启动</small>
     </div>
     <div class="cmd">
@@ -133,21 +149,26 @@
   </footer>
 </div>
 <script>
-document.getElementById('copyBtn').addEventListener('click', function () {
-  var text = document.getElementById('cmd').textContent.trim();
-  var btn = this;
-  function ok() { btn.textContent = '已复制 ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = '复制命令'; btn.classList.remove('done'); }, 2200); }
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(ok).catch(fallback);
-  } else { fallback(); }
-  function fallback() {
-    var t = document.createElement('textarea');
-    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
-    try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = '请手动复制'; }
-    document.body.removeChild(t);
-  }
-});
+function bindCopy(btnId, textId, label) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var text = document.getElementById(textId).textContent.trim();
+    function ok() { btn.textContent = '已复制 ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 2200); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = '请手动复制'; }
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok).catch(fallback);
+    } else { fallback(); }
+  });
+}
+bindCopy('copyBtn', 'cmd', '复制命令');
+bindCopy('copyWbBtn', 'wbPrompt', '复制给 WorkBuddy');
 </script>
 </body>
 </html>

@@ -13,6 +13,17 @@
 
 ## 一键部署到你的电脑
 
+### 用 WorkBuddy 一句话部署（推荐）
+
+把下面这段复制发给 WorkBuddy，它会自动从 GitHub 拉下 CYTV、装好依赖并生成桌面快捷方式：
+
+```text
+请帮我把 GitHub 上的 CYTV（https://github.com/Ws7adc/CYTV）部署到我这台电脑，并生成桌面快捷方式。
+用 PowerShell 运行：irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex
+若提示脚本被禁止执行，先运行 Set-ExecutionPolicy -Scope Process Bypass -Force；若 raw 链接连不上，就从仓库页面下载 install.ps1 或源码 zip 本地运行。
+装完后验证 http://127.0.0.1:8080 可用（密码 123456），告诉我如何启动。CYTV 是空壳版，不要自行添加第三方片源。
+```
+
 ### Windows 一键部署
 
 按 `Win + R` 输入 `powershell` 回车，把下面这一行复制进去回车，等它自动装完即可（会自动下载源码、Node.js、装依赖、构建、生成桌面快捷方式 `CYTV.lnk` 并打开浏览器）：
