@@ -1,20 +1,67 @@
 # CYTV
 
-基于开源项目 [LibreTV](https://github.com/LibreSpark/LibreTV)（AGPL-3.0）定制的在线视频聚合搜索与观看平台。技术栈：Next.js 15（App Router）+ TypeScript + Tailwind CSS，播放内核 ArtPlayer + hls.js，支持亮暗双主题与 PWA。
+> 蓝白清爽风格 · 免费开源 · 本地一键部署的在线视频聚合播放器
+
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-1e60af.svg)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-1e60af.svg)](https://www.typescriptlang.org)
+[![Windows 一键部署](https://img.shields.io/badge/Windows-One--Click-1e60af.svg)](#windows-一键部署)
+
+基于开源项目 [LibreSpark/LibreTV](https://github.com/LibreSpark/LibreTV)（AGPL-3.0）定制的本地视频聚合搜索与观看平台：多源聚合、HLS 播放、直播 IPTV、观看历史本地存储，蓝白主题 + 定制 CY 图标，装在自己电脑上就能用。
+
+---
+
+## 一键部署到你的电脑
+
+### Windows 一键部署
+
+按 `Win + R` 输入 `powershell` 回车，把下面这一行复制进去回车，等它自动装完即可（会自动下载源码、Node.js、装依赖、构建、生成桌面快捷方式 `CYTV.lnk` 并打开浏览器）：
+
+```powershell
+irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex
+```
+
+> 想改密码或端口：`irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex -Password 你的密码 -Port 8080`
+>
+> 如果提示脚本被禁止执行，先用这条：`Set-ExecutionPolicy -Scope Process Bypass -Force; irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex`
+>
+> 网络访问 raw.githubusercontent.com 不通时，先手动下载 [install.ps1](./install.ps1)，右键「使用 PowerShell 运行」。
+
+部署完成后：
+
+- 桌面图标：**CYTV.lnk**（以后双击它就能启动，不用敲命令）
+- 访问地址：`http://127.0.0.1:8080`
+- 默认密码：`123456`（改密码：编辑安装目录下的 `start-cytv.bat` 里的 `set "PASSWORD=123456"`）
+- 安装目录：默认 `%USERPROFILE%\CYTV`
+
+### macOS / Linux 一键部署
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.sh | bash
+```
+
+需要本机已安装 Node.js 18+；装完后执行 `~/CYTV/start-cytv.sh` 启动。
+
+---
+
+## 功能亮点
+
+- **蓝白定制外观**：浅冰蓝 + 纯白 + 品牌蓝，专属 CY 图标，支持亮色 / 深色主题切换与 PWA 安装
+- **聚合搜索**：多个数据源服务端并行搜索，同名影片自动合并为一张卡片
+- **流畅播放**：ArtPlayer + hls.js，支持换源测速、跳过片头片尾、自动连播、倍速与快捷键
+- **直播 / IPTV**：M3U 订阅解析、EPG 节目单、频道收藏
+- **隐私友好**：历史记录与播放进度存在浏览器本地，不上传任何服务器；无内嵌广告、无需注册
+- **安全**：访问密码鉴权、服务端代理转发、SSRF 防护
 
 > **空壳版声明**：本仓库**不内置、不预置任何采集站、频道源或视频文件**。使用者需自行添加合法公开的数据源，内容合法性由对应数据源负责。
 
-## 功能
+## 首次使用：添加片源
 
-- **聚合搜索**：多采集站服务端并行搜索，同名影片合并为一张卡片
-- **HLS 播放**：ArtPlayer + hls.js，换源测速、跳过片头/片尾、自动连播、倍速、快捷键
-- **直播 / IPTV**：M3U 订阅解析、EPG 节目单、频道收藏
-- **本地数据**：观看历史与播放进度存于浏览器 IndexedDB，不上传服务器
-- **安全**：访问密码鉴权、服务端代理、SSRF 防护
+打开「**设置 → 源管理 → 点播源 → 添加 API**」，填一个名称，API 地址填 Apple CMS 采集接口（格式 `https://example.com/api.php/provide/vod`），保存并勾选启用即可搜索；也可以在「数据源订阅」里填入源列表 JSON 链接批量导入。
 
-## 快速开始
+## 手动部署
 
-需要 Node.js 18+。
+需要 Node.js 18+：
 
 ```bash
 npm install
@@ -22,9 +69,7 @@ PASSWORD=你的密码 npm run build
 PASSWORD=你的密码 npm start    # 默认监听 8080
 ```
 
-Docker 部署：先在 `.env` 中设置 `PASSWORD`，然后执行 `docker compose up -d --build`。
-
-**首次使用**：进入「设置 → 源管理 → 点播源 → 添加 API」，填写 Apple CMS 采集接口（格式 `https://example.com/api.php/provide/vod`），勾选启用后即可搜索；也可在「数据源订阅」中填入一份源列表 JSON 链接批量导入。
+Docker 部署：先在 `.env` 中设置 `PASSWORD`，再执行 `docker compose up -d --build`。
 
 ## 常用环境变量
 
