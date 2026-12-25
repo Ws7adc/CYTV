@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'CYTV 是一个免费的在线视频搜索平台，无广告、安全，由用户自行配置公开视频源，无需注册即可使用。',
   manifest: '/manifest.webmanifest',
-  // 图标与门户站（LibreTV-portal）同一套：同一张 artwork 导出的多尺寸 + 根目录 favicon.ico 兜底。
+  // CYTV 品牌「CY」标志导出的多尺寸图标 + 根目录 favicon.ico 兜底。
   // 只声明单张 512 时，抓取端只能拿大图缩放，小尺寸下易糊、看起来「没填满」。
   icons: {
     icon: [
