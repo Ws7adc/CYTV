@@ -417,7 +417,7 @@ export function LivePlayer({ url, title, onPrevChannel, onNextChannel, volumeBoo
         <div
           className="absolute inset-0 bg-black pointer-events-none"
           style={{
-            backgroundImage: 'url(/player-poster.png)',
+            backgroundImage: 'url(/player-poster.png?v=blue2)',
             backgroundSize: 'contain',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
