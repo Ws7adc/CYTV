@@ -12,3 +12,8 @@ vitest-results.json
 .zcode/
 .codebuddy/
 generated-images/
+# 本机部署配置与启动脚本（不入库）
+sources.json
+start-cytv.bat
+server-run.bat
+.next-deploy/
