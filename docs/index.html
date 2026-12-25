@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYTV · 免费开源本地视频聚合播放器</title>
+<meta name="description" content="CYTV - 蓝白清爽风格的免费开源在线视频聚合播放器，一行 PowerShell 命令一键部署到你的电脑。">
+<link rel="icon" href="./icon.png">
+<style>
+  :root {
+    --ice: #e1f3ff;
+    --blue: #1e60af;
+    --blue-dark: #144780;
+    --ink: #132a45;
+    --muted: #5b7592;
+    --line: #cfe6fa;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--ice) 0%, #f4faff 42%, var(--white) 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 6px 18px rgba(30,96,175,.18); }
+  .brand span { font-size: 22px; font-weight: 800; letter-spacing: .5px; background: linear-gradient(90deg, #1e60af, #3fa2e8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .github-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.82); color: var(--blue);
+    text-decoration: none; font-size: 14px; font-weight: 600; transition: .2s;
+  }
+  .github-btn:hover { background: var(--white); border-color: var(--blue); transform: translateY(-1px); }
+  .hero { text-align: center; padding: 62px 0 44px; }
+  .hero img.logo { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 16px 40px rgba(30,96,175,.22); margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 72px); font-weight: 900; letter-spacing: 2px; line-height: 1.1; background: linear-gradient(100deg, #144780, #1e60af 45%, #4cb3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.sub { margin: 16px auto 0; max-width: 560px; font-size: 17px; color: var(--muted); }
+  .badges { margin-top: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .badge { padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line); color: var(--blue); font-size: 12px; font-weight: 600; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 18px 46px rgba(30,96,175,.10); padding: 28px;
+  }
+  .install { margin: 0 auto 46px; max-width: 780px; }
+  .install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .install-head h2 { font-size: 19px; color: var(--ink); }
+  .install-head small { color: var(--muted); font-size: 13px; }
+  .cmd {
+    display: flex; align-items: center; gap: 12px; background: #0f2c4d; border-radius: 12px;
+    padding: 14px 14px 14px 18px; color: #e1f3ff; font-family: Consolas, "SFMono-Regular", monospace; font-size: 14px;
+  }
+  .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .copy-btn {
+    flex-shrink: 0; border: 0; border-radius: 9px; padding: 9px 18px; cursor: pointer;
+    background: linear-gradient(90deg, #2a7fd4, #4cb3ee); color: #fff; font-weight: 700; font-size: 14px;
+    transition: .2s;
+  }
+  .copy-btn:hover { filter: brightness(1.08); }
+  .copy-btn.done { background: #1aa860; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .step { background: #f2f9ff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+  .step b { display: block; color: var(--blue); font-size: 13px; margin-bottom: 4px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 40px; }
+  .feature { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: .2s; }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(30,96,175,.10); }
+  .feature h3 { font-size: 16px; margin-bottom: 8px; color: var(--blue); }
+  .feature p { font-size: 14px; color: var(--muted); }
+  .note { text-align: center; font-size: 13px; color: var(--muted); padding-bottom: 40px; }
+  .note a { color: var(--blue); text-decoration: none; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 680px) {
+    .steps, .features { grid-template-columns: 1fr; }
+    .hero { padding: 42px 0 30px; }
+    .cmd { flex-direction: column; align-items: stretch; }
+    .cmd code { white-space: normal; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="./icon.png" alt="CYTV"><span>CYTV</span></div>
+    <a class="github-btn" href="https://github.com/Ws7adc/CYTV" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </header>
+
+  <section class="hero">
+    <img class="logo" src="./icon.png" alt="CYTV icon">
+    <h1>CYTV</h1>
+    <p class="sub">蓝白清爽风格 · 免费开源 · 装在自己电脑上的在线视频聚合播放器</p>
+    <div class="badges">
+      <span class="badge">Windows 一行命令部署</span>
+      <span class="badge">多源聚合搜索</span>
+      <span class="badge">HLS 流畅播放</span>
+      <span class="badge">AGPL-3.0 开源</span>
+    </div>
+  </section>
+
+  <section class="card install">
+    <div class="install-head">
+      <h2>Windows 一键部署</h2>
+      <small>自动装 Node、构建、建桌面图标并启动</small>
+    </div>
+    <div class="cmd">
+      <code id="cmd">irm https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.ps1 | iex</code>
+      <button class="copy-btn" id="copyBtn" type="button">复制命令</button>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1. 打开 PowerShell</b>按 Win + R，输入 powershell，回车</div>
+      <div class="step"><b>2. 粘贴并回车</b>等待依赖安装与构建完成（约几分钟）</div>
+      <div class="step"><b>3. 双击桌面 CYTV</b>访问 127.0.0.1:8080，密码 123456</div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><h3>蓝白定制界面</h3><p>冰蓝 + 纯白配色、专属 CY 图标，支持亮暗主题与 PWA 安装。</p></div>
+    <div class="feature"><h3>聚合搜索 · 换源测速</h3><p>多数据源并行搜索自动合并；ArtPlayer + hls.js，一键换源、倍速、连播。</p></div>
+    <div class="feature"><h3>本地隐私存储</h3><p>无广告、免注册，观看历史与进度只存在你自己的浏览器里。</p></div>
+    <div class="feature"><h3>直播 / IPTV</h3><p>支持 M3U 订阅、EPG 节目单与频道收藏。</p></div>
+    <div class="feature"><h3>Mac / Linux 也支持</h3><p><code>curl -fsSL https://raw.githubusercontent.com/Ws7adc/CYTV/main/install.sh | bash</code></p></div>
+    <div class="feature"><h3>完全开源可自查</h3><p>AGPL-3.0 协议，源码公开可审计，核心基于 LibreTV。</p></div>
+  </section>
+
+  <p class="note">空壳版不内置任何片源，首次使用请在「设置 → 源管理」自行添加合法公开数据源；内容合法性由对应数据源负责。<br>详见 <a href="https://github.com/Ws7adc/CYTV#readme">README 使用说明</a></p>
+
+  <footer>
+    基于 <a href="https://github.com/LibreSpark/LibreTV" target="_blank" rel="noopener">LibreSpark/LibreTV</a> (AGPL-3.0) 定制 ·
+    <a href="https://github.com/Ws7adc/CYTV" target="_blank" rel="noopener">Ws7adc/CYTV</a>
+  </footer>
+</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var text = document.getElementById('cmd').textContent.trim();
+  var btn = this;
+  function ok() { btn.textContent = '已复制 ✓'; btn.classList.add('done'); setTimeout(function () { btn.textContent = '复制命令'; btn.classList.remove('done'); }, 2200); }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  } else { fallback(); }
+  function fallback() {
+    var t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { btn.textContent = '请手动复制'; }
+    document.body.removeChild(t);
+  }
+});
+</script>
+</body>
+</html>
